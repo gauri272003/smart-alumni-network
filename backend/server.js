@@ -23,6 +23,7 @@ app.use('/api/events', require('./routes/events'));
 // MongoDB Connection
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB connected'))
+  .then(() => require('./utils/ensureAdmin')())
   .catch(err => console.log('MongoDB connection error:', err));
 
 const PORT = process.env.PORT || 5000;
