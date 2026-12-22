@@ -4,7 +4,7 @@ import DashboardNavbar from '../../components/DashboardNavbar';
 import Sidebar from '../../components/Sidebar';
 import PostCard from '../../components/PostCard';
 import { useAuth } from '../../context/AuthContext';
-import API from '../../utils/api';
+import API, { SERVER_URL } from '../../utils/api';
 
 export default function ViewUserProfile() {
   const { id } = useParams();
@@ -25,7 +25,7 @@ export default function ViewUserProfile() {
   if (!data) return <div className="p-4 text-muted">User not found.</div>;
 
   const { user: u, posts } = data;
-  const avatarSrc = u.profilePhoto ? `http://localhost:5000${u.profilePhoto}` : null;
+  const avatarSrc = u.profilePhoto ? `${SERVER_URL}${u.profilePhoto}` : null;
   const roleColor = { alumni: 'var(--primary)', student: '#198754', admin: '#dc3545' };
 
   return (

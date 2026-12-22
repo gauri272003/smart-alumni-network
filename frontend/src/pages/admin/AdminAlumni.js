@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import DashboardNavbar from '../../components/DashboardNavbar';
 import Sidebar from '../../components/Sidebar';
-import API from '../../utils/api';
+import API, { SERVER_URL } from '../../utils/api';
 
 export default function AdminAlumni() {
   const [alumni, setAlumni] = useState([]);
@@ -80,7 +80,7 @@ export default function AdminAlumni() {
                           <td>
                             <div className="d-flex align-items-center gap-2">
                               {a.profilePhoto
-                                ? <img src={`http://localhost:5000${a.profilePhoto}`} alt="" style={{ width: 34, height: 34, borderRadius: '50%', objectFit: 'cover' }} />
+                                ? <img src={`${SERVER_URL}${a.profilePhoto}`} alt="" style={{ width: 34, height: 34, borderRadius: '50%', objectFit: 'cover' }} />
                                 : <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.9rem', flexShrink: 0 }}>{a.fullName?.charAt(0)}</div>
                               }
                               <span style={{ fontWeight: 600, fontSize: '0.88rem' }}>{a.fullName}</span>

@@ -1,0 +1,31 @@
+# Render Blueprint: deploys the backend (API) and the frontend (React site).
+# In Render: New + -> Blueprint -> pick this repo. Render will ask for the values marked sync: false.
+services:
+  - type: web
+    name: smart-alumni-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGO_URI
+        sync: false # paste your MongoDB Atlas connection string in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true # Render makes a random secret for you
+
+  - type: web
+    name: smart-alumni-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: build
+    envVars:
+      - key: REACT_APP_API_URL
+        sync: false # the backend's URL, e.g. https://smart-alumni-backend.onrender.com
+      - key: CI
+        value: "false" # don't fail the build on lint warnings
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

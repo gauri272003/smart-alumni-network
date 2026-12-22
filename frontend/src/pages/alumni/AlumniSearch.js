@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import DashboardNavbar from '../../components/DashboardNavbar';
 import Sidebar from '../../components/Sidebar';
 import { useAuth } from '../../context/AuthContext';
-import API from '../../utils/api';
+import API, { SERVER_URL } from '../../utils/api';
 
 export default function AlumniSearch() {
   const { user } = useAuth();
@@ -83,7 +83,7 @@ export default function AlumniSearch() {
               <p className="text-muted small mb-3">{results.length} result(s) found</p>
               <div className="row g-3">
                 {results.map(u => {
-                  const avatarSrc = u.profilePhoto ? `http://localhost:5000${u.profilePhoto}` : null;
+                  const avatarSrc = u.profilePhoto ? `${SERVER_URL}${u.profilePhoto}` : null;
                   return (
                     <div key={u._id} className="col-sm-6 col-lg-4">
                       <div className="card border-0 stat-card p-3 h-100">

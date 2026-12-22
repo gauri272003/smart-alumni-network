@@ -71,3 +71,11 @@ Feel free to fork this repository and submit pull requests.
 👩‍💻 Author
 Gauri Suresh Kutarmare
 Final Year CSE Student
+
+## 🚀 Deployment (Render + MongoDB Atlas)
+
+1. Create a free MongoDB Atlas cluster and copy its connection string.
+2. In Render: **New + → Blueprint**, pick this repo. It reads `render.yaml` and creates:
+   - `smart-alumni-backend` (Node API): paste the Atlas string into `MONGO_URI`.
+   - `smart-alumni-frontend` (React site): set `REACT_APP_API_URL` to the backend's URL.
+3. Locally, copy `backend/.env.example` to `backend/.env`; the frontend uses `http://localhost:5000` when `REACT_APP_API_URL` is not set.

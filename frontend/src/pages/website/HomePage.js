@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import WebsiteNavbar from '../../components/WebsiteNavbar';
 import Footer from '../../components/Footer';
 import { Link } from 'react-router-dom';
-import API from '../../utils/api';
+import API, { SERVER_URL } from '../../utils/api';
 
 const carouselSlides = [
   { bg: 'linear-gradient(135deg,#1a3c6b 0%,#2756a0 100%)', title: 'Welcome to Sipna Alumni Portal', sub: 'Connecting Graduates, Empowering Futures — SCET Amravati' },
@@ -320,7 +320,7 @@ export default function HomePage() {
                     <div className="event-card card h-100">
                       {ev.image && (
                         <img
-                          src={`http://localhost:5000${ev.image}`}
+                          src={`${SERVER_URL}${ev.image}`}
                           alt={ev.title}
                           style={{ height: 180, objectFit: "cover" }}
                         />
