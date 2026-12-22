@@ -21,7 +21,7 @@ router.put('/profile', authMiddleware, approvedMiddleware, upload.single('profil
   try {
     const { fullName, contactNumber, branch, currentWorkingProfile, college, batchFrom, batchTo } = req.body;
     const updateData = { fullName, contactNumber, branch, currentWorkingProfile, college, batchFrom, batchTo };
-    if (req.file) updateData.profilePhoto = `/uploads/${req.file.filename}`;
+    if (req.file) updateData.profilePhoto = await upload.saveFile(req.file);
 
     const user = await User.findByIdAndUpdate(req.user._id, updateData, { new: true }).select('-password');
     res.json(user);

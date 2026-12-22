@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import WebsiteNavbar from '../../components/WebsiteNavbar';
 import Footer from '../../components/Footer';
-import API, { SERVER_URL } from '../../utils/api';
+import API, { imageUrl } from '../../utils/api';
 
 export default function EventsPage() {
   const [events, setEvents] = useState([]);
@@ -54,7 +54,7 @@ export default function EventsPage() {
                   <div key={ev._id} className="col-md-6 col-lg-4">
                     <div className="event-card card h-100">
                       {ev.image
-                        ? <img src={`${SERVER_URL}${ev.image}`} alt={ev.title} style={{ height: 200, objectFit: 'cover' }} />
+                        ? <img src={imageUrl(ev.image)} alt={ev.title} style={{ height: 200, objectFit: 'cover' }} />
                         : <div style={{ height: 120, background: 'linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <i className="bi bi-calendar-event fs-1 text-white opacity-50"></i>
                           </div>

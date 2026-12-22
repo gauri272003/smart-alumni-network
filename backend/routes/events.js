@@ -28,7 +28,7 @@ router.get('/upcoming', async (req, res) => {
 router.post('/', authMiddleware, adminMiddleware, upload.single('image'), async (req, res) => {
   try {
     const { title, description, date, time, venue } = req.body;
-    const image = req.file ? `/uploads/${req.file.filename}` : '';
+    const image = await upload.saveFile(req.file);
 
     const event = new Event({
       title, description, date, time, venue, image,
@@ -47,7 +47,7 @@ router.put('/:id', authMiddleware, adminMiddleware, upload.single('image'), asyn
   try {
     const { title, description, date, time, venue } = req.body;
     const updateData = { title, description, date, time, venue };
-    if (req.file) updateData.image = `/uploads/${req.file.filename}`;
+    if (req.file) updateData.image = await upload.saveFile(req.file);
 
     const event = await Event.findByIdAndUpdate(req.params.id, updateData, { new: true });
     if (!event) return res.status(404).json({ message: 'Event not found' });

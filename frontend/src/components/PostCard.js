@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import API, { SERVER_URL } from '../utils/api';
+import API, { imageUrl } from '../utils/api';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 
@@ -23,7 +23,7 @@ export default function PostCard({ post, onDelete, onEdit, currentUserId, curren
   const [loading, setLoading] = useState(false);
 
   const canModify = (post.author?._id === currentUserId) || currentRole === 'admin';
-  const avatarSrc = post.author?.profilePhoto ? `${SERVER_URL}${post.author.profilePhoto}` : null;
+  const avatarSrc = post.author?.profilePhoto ? imageUrl(post.author.profilePhoto) : null;
 
   const viewProfileLink = currentRole === 'admin'
     ? `/admin/user/${post.author?._id}`
@@ -85,7 +85,7 @@ export default function PostCard({ post, onDelete, onEdit, currentUserId, curren
       </div>
 
       {post.image && (
-        <img src={`${SERVER_URL}${post.image}`} alt="post" className="post-image" />
+        <img src={imageUrl(post.image)} alt="post" className="post-image" />
       )}
 
       {canModify && (

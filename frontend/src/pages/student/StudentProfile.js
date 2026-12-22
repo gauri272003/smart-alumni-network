@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import DashboardNavbar from '../../components/DashboardNavbar';
 import Sidebar from '../../components/Sidebar';
 import { useAuth } from '../../context/AuthContext';
-import API, { SERVER_URL } from '../../utils/api';
+import API, { imageUrl } from '../../utils/api';
 
 const branches = ['CSE', 'IT', 'Electronics & Telecom', 'Civil', 'Mechanical', 'AI & Data Science', 'MBA', 'Applied Science & Humanities'];
 const batchYears = Array.from({ length: 20 }, (_, i) => 2010 + i);
@@ -49,7 +49,7 @@ export default function StudentProfile() {
 
   if (!profile) return <div className="d-flex justify-content-center align-items-center" style={{ height: '80vh' }}><div className="spinner-border text-success"></div></div>;
 
-  const avatarSrc = profile.profilePhoto ? `${SERVER_URL}${profile.profilePhoto}` : null;
+  const avatarSrc = profile.profilePhoto ? imageUrl(profile.profilePhoto) : null;
 
   return (
     <div>

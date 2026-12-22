@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { SERVER_URL } from '../utils/api';
+import { imageUrl } from '../utils/api';
 
 const menuConfig = {
   alumni: [
@@ -43,7 +43,7 @@ export default function Sidebar() {
     navigate('/');
   };
 
-  const avatarSrc = user.profilePhoto ? `${SERVER_URL}${user.profilePhoto}` : null;
+  const avatarSrc = user.profilePhoto ? imageUrl(user.profilePhoto) : null;
 
   return (
     <div className="dashboard-sidebar d-flex flex-column" style={{minHeight:'calc(100vh - 56px)'}}>

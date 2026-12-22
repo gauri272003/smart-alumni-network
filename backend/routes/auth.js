@@ -14,7 +14,7 @@ router.post('/register/alumni', upload.single('profilePhoto'), async (req, res) 
     if (existingUser) return res.status(400).json({ message: 'Email or contact number already registered' });
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const profilePhoto = req.file ? `/uploads/${req.file.filename}` : '';
+    const profilePhoto = await upload.saveFile(req.file);
 
     const user = new User({
       fullName, contactNumber, batchFrom, batchTo, branch,
@@ -39,7 +39,7 @@ router.post('/register/student', upload.single('profilePhoto'), async (req, res)
     if (existingUser) return res.status(400).json({ message: 'Email or contact number already registered' });
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const profilePhoto = req.file ? `/uploads/${req.file.filename}` : '';
+    const profilePhoto = await upload.saveFile(req.file);
 
     const user = new User({
       fullName, contactNumber, batchFrom, batchTo, branch,

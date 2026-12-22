@@ -27,7 +27,7 @@ router.post('/', authMiddleware, approvedMiddleware, upload.single('image'), asy
       return res.status(403).json({ message: 'Students cannot create posts' });
     }
     const { title, description, category } = req.body;
-    const image = req.file ? `/uploads/${req.file.filename}` : '';
+    const image = await upload.saveFile(req.file);
 
     const post = new Post({
       author: req.user._id,
@@ -56,7 +56,7 @@ router.put('/:id', authMiddleware, approvedMiddleware, upload.single('image'), a
     post.title = title || post.title;
     post.description = description || post.description;
     post.category = category || post.category;
-    if (req.file) post.image = `/uploads/${req.file.filename}`;
+    if (req.file) post.image = await upload.saveFile(req.file);
     post.updatedAt = new Date();
     await post.save();
 

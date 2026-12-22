@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import DashboardNavbar from '../../components/DashboardNavbar';
 import Sidebar from '../../components/Sidebar';
-import API, { SERVER_URL } from '../../utils/api';
+import API, { imageUrl } from '../../utils/api';
 
 const emptyEvent = { title: '', description: '', date: '', time: '', venue: '' };
 
@@ -118,7 +118,7 @@ export default function AdminEvents() {
                   <div key={ev._id} className="col-md-6 col-lg-4">
                     <div className="event-card card h-100">
                       {ev.image
-                        ? <img src={`${SERVER_URL}${ev.image}`} alt={ev.title} style={{ height: 160, objectFit: 'cover' }} />
+                        ? <img src={imageUrl(ev.image)} alt={ev.title} style={{ height: 160, objectFit: 'cover' }} />
                         : <div style={{ height: 80, background: 'linear-gradient(135deg,#fd7e14,#c05e0e)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <i className="bi bi-calendar-event fs-3 text-white opacity-50"></i>
                           </div>
