@@ -1,0 +1,9 @@
+# Dependencies (reinstall with npm install)
+node_modules/
+
+# Local secrets and settings
+.env
+
+# Build output and caches
+frontend/build/
+*.log
