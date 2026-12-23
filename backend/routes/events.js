@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const sendError = require('../utils/sendError');
 const Event = require('../models/Event');
 const { authMiddleware, adminMiddleware, approvedMiddleware } = require('../middleware/auth');
 const upload = require('../middleware/upload');
@@ -10,7 +11,7 @@ router.get('/', async (req, res) => {
     const events = await Event.find().sort({ date: 1 });
     res.json(events);
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -20,7 +21,7 @@ router.get('/upcoming', async (req, res) => {
     const events = await Event.find({ date: { $gte: new Date() } }).sort({ date: 1 }).limit(5);
     res.json(events);
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -38,7 +39,7 @@ router.post('/', authMiddleware, adminMiddleware, upload.single('image'), async 
     await event.save();
     res.status(201).json(event);
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -53,7 +54,7 @@ router.put('/:id', authMiddleware, adminMiddleware, upload.single('image'), asyn
     if (!event) return res.status(404).json({ message: 'Event not found' });
     res.json(event);
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -63,7 +64,7 @@ router.delete('/:id', authMiddleware, adminMiddleware, async (req, res) => {
     await Event.findByIdAndDelete(req.params.id);
     res.json({ message: 'Event deleted' });
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 

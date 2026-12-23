@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const sendError = require('../utils/sendError');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
@@ -27,7 +28,7 @@ router.post('/register/alumni', upload.single('profilePhoto'), async (req, res) 
     await user.save();
     res.status(201).json({ message: 'Alumni registered successfully. Awaiting admin approval.' });
   } catch (err) {
-    res.status(500).json({ message: 'Server error', error: err.message });
+    sendError(res, err);
   }
 });
 
@@ -52,7 +53,7 @@ router.post('/register/student', upload.single('profilePhoto'), async (req, res)
     await user.save();
     res.status(201).json({ message: 'Student registered successfully. Awaiting admin approval.' });
   } catch (err) {
-    res.status(500).json({ message: 'Server error', error: err.message });
+    sendError(res, err);
   }
 });
 
@@ -95,7 +96,7 @@ router.post('/login', async (req, res) => {
       }
     });
   } catch (err) {
-    res.status(500).json({ message: 'Server error', error: err.message });
+    sendError(res, err);
   }
 });
 
@@ -129,7 +130,7 @@ router.post('/admin/login', async (req, res) => {
       }
     });
   } catch (err) {
-    res.status(500).json({ message: 'Server error', error: err.message });
+    sendError(res, err);
   }
 });
 

@@ -14,4 +14,20 @@ API.interceptors.request.use(config => {
   return config;
 });
 
+// If the saved login has expired (or was removed), sign out and go to the
+// right login page instead of showing empty pages.
+API.interceptors.response.use(
+  res => res,
+  err => {
+    if (err.response?.status === 401 && localStorage.getItem('token')) {
+      let role = '';
+      try { role = JSON.parse(localStorage.getItem('user'))?.role || ''; } catch {}
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = ['alumni', 'student', 'admin'].includes(role) ? `/${role}/login` : '/';
+    }
+    return Promise.reject(err);
+  }
+);
+
 export default API;

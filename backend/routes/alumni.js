@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const sendError = require('../utils/sendError');
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 const Post = require('../models/Post');
@@ -12,7 +13,7 @@ router.get('/profile', authMiddleware, approvedMiddleware, async (req, res) => {
     const user = await User.findById(req.user._id).select('-password');
     res.json(user);
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -26,7 +27,7 @@ router.put('/profile', authMiddleware, approvedMiddleware, upload.single('profil
     const user = await User.findByIdAndUpdate(req.user._id, updateData, { new: true }).select('-password');
     res.json(user);
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -42,7 +43,7 @@ router.put('/change-password', authMiddleware, approvedMiddleware, async (req, r
     await user.save();
     res.json({ message: 'Password updated successfully' });
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -64,7 +65,7 @@ router.get('/search', authMiddleware, approvedMiddleware, async (req, res) => {
     const users = await User.find(searchQuery).select('-password').limit(50);
     res.json(users);
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -76,7 +77,7 @@ router.get('/user/:id', authMiddleware, approvedMiddleware, async (req, res) => 
     const posts = await Post.find({ author: req.params.id }).populate('author', 'fullName profilePhoto role').sort({ createdAt: -1 });
     res.json({ user, posts });
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -91,7 +92,7 @@ router.get('/dashboard-stats', authMiddleware, approvedMiddleware, async (req, r
     const upcomingEvents = await Event.countDocuments({ date: { $gte: new Date() } });
     res.json({ totalAlumni, totalStudents, totalPosts, totalEvents, upcomingEvents });
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 

@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const sendError = require('../utils/sendError');
 const User = require('../models/User');
 const Post = require('../models/Post');
 const Event = require('../models/Event');
@@ -24,7 +25,7 @@ router.get('/dashboard-stats', authMiddleware, adminMiddleware, async (req, res)
       totalPosts, totalEvents, upcomingEvents
     });
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -34,7 +35,7 @@ router.get('/alumni', authMiddleware, adminMiddleware, async (req, res) => {
     const alumni = await User.find({ role: 'alumni' }).select('-password').sort({ createdAt: -1 });
     res.json(alumni);
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -44,7 +45,7 @@ router.get('/alumni/pending', authMiddleware, adminMiddleware, async (req, res) 
     const alumni = await User.find({ role: 'alumni', isApproved: false }).select('-password');
     res.json(alumni);
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -54,7 +55,7 @@ router.put('/alumni/:id/approve', authMiddleware, adminMiddleware, async (req, r
     const user = await User.findByIdAndUpdate(req.params.id, { isApproved: true }, { new: true }).select('-password');
     res.json({ message: 'Alumni approved', user });
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -66,7 +67,7 @@ router.delete('/alumni/:id', authMiddleware, adminMiddleware, async (req, res) =
     await Post.deleteMany({ author: user._id });
     res.json({ message: 'Alumni deleted' });
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -76,7 +77,7 @@ router.get('/students', authMiddleware, adminMiddleware, async (req, res) => {
     const students = await User.find({ role: 'student' }).select('-password').sort({ createdAt: -1 });
     res.json(students);
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -86,7 +87,7 @@ router.get('/students/pending', authMiddleware, adminMiddleware, async (req, res
     const students = await User.find({ role: 'student', isApproved: false }).select('-password');
     res.json(students);
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -96,7 +97,7 @@ router.put('/students/:id/approve', authMiddleware, adminMiddleware, async (req,
     const user = await User.findByIdAndUpdate(req.params.id, { isApproved: true }, { new: true }).select('-password');
     res.json({ message: 'Student approved', user });
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -108,7 +109,7 @@ router.delete('/students/:id', authMiddleware, adminMiddleware, async (req, res)
     await Post.deleteMany({ author: user._id });
     res.json({ message: 'Student deleted' });
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -120,7 +121,7 @@ router.get('/user/:id', authMiddleware, adminMiddleware, async (req, res) => {
     const posts = await Post.find({ author: req.params.id }).populate('author', 'fullName profilePhoto role').sort({ createdAt: -1 });
     res.json({ user, posts });
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 

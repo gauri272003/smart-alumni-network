@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const sendError = require('../utils/sendError');
 const Post = require('../models/Post');
 const { authMiddleware, approvedMiddleware } = require('../middleware/auth');
 const upload = require('../middleware/upload');
@@ -16,7 +17,7 @@ router.get('/', authMiddleware, approvedMiddleware, async (req, res) => {
       .sort({ createdAt: -1 });
     res.json(posts);
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -38,7 +39,7 @@ router.post('/', authMiddleware, approvedMiddleware, upload.single('image'), asy
     const populated = await Post.findById(post._id).populate('author', 'fullName profilePhoto role branch batchFrom batchTo');
     res.status(201).json(populated);
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -63,7 +64,7 @@ router.put('/:id', authMiddleware, approvedMiddleware, upload.single('image'), a
     const populated = await Post.findById(post._id).populate('author', 'fullName profilePhoto role branch batchFrom batchTo');
     res.json(populated);
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
@@ -80,7 +81,7 @@ router.delete('/:id', authMiddleware, approvedMiddleware, async (req, res) => {
     await Post.findByIdAndDelete(req.params.id);
     res.json({ message: 'Post deleted' });
   } catch (err) {
-    res.status(500).json({ message: 'Server error' });
+    sendError(res, err);
   }
 });
 
