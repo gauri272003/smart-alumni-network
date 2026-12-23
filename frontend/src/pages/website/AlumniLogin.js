@@ -59,6 +59,10 @@ function LoginForm({ role }) {
             style={{ background: colorMap[role], color: 'white', borderRadius: '8px', padding: '12px', fontSize: '1rem' }}>
             {loading ? <><span className="spinner-border spinner-border-sm me-2"></span>Logging in...</> : <>Sign In <i className="bi bi-arrow-right ms-1"></i></>}
           </button>
+          <p className="text-muted small text-center mt-2 mb-0">
+            <i className="bi bi-shield-lock me-1"></i>
+            For your security, 5 wrong attempts lock login for 15 minutes.
+          </p>
         </form>
 
         <hr className="my-3" />

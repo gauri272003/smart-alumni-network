@@ -7,6 +7,7 @@ const path = require('path');
 dotenv.config();
 
 const app = express();
+app.set('trust proxy', 1); // Render's proxy: so req.ip is the visitor's address
 
 app.use(cors());
 app.use(express.json());

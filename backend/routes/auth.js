@@ -4,6 +4,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const upload = require('../middleware/upload');
+const limiter = require('../utils/loginLimiter');
 
 // Register Alumni
 router.post('/register/alumni', upload.single('profilePhoto'), async (req, res) => {
@@ -63,11 +64,15 @@ router.post('/login', async (req, res) => {
       return res.status(400).json({ message: 'Invalid credentials' });
     }
 
+    const locked = limiter.lockedMessage(req, email);
+    if (locked) return res.status(429).json({ message: locked });
+
     const user = await User.findOne({ email, role });
-    if (!user) return res.status(400).json({ message: 'Invalid credentials' });
+    if (!user) return res.status(400).json({ message: limiter.recordFailure(req, email, 'Invalid credentials') });
 
     const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) return res.status(400).json({ message: 'Invalid credentials' });
+    if (!isMatch) return res.status(400).json({ message: limiter.recordFailure(req, email, 'Invalid credentials') });
+    limiter.recordSuccess(req, email);
 
     if (role !== 'admin' && !user.isApproved) {
       return res.status(403).json({ message: 'Your account is pending admin approval' });
@@ -101,11 +106,14 @@ router.post('/admin/login', async (req, res) => {
     if (typeof email !== 'string' || typeof password !== 'string') {
       return res.status(400).json({ message: 'Invalid admin credentials' });
     }
+    const locked = limiter.lockedMessage(req, email);
+    if (locked) return res.status(429).json({ message: locked });
     const user = await User.findOne({ email, role: 'admin' });
-    if (!user) return res.status(400).json({ message: 'Invalid admin credentials' });
+    if (!user) return res.status(400).json({ message: limiter.recordFailure(req, email, 'Invalid admin credentials') });
 
     const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) return res.status(400).json({ message: 'Invalid admin credentials' });
+    if (!isMatch) return res.status(400).json({ message: limiter.recordFailure(req, email, 'Invalid admin credentials') });
+    limiter.recordSuccess(req, email);
 
     const token = jwt.sign({ id: user._id, role: 'admin' }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
