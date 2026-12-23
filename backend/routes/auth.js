@@ -59,6 +59,9 @@ router.post('/register/student', upload.single('profilePhoto'), async (req, res)
 router.post('/login', async (req, res) => {
   try {
     const { email, password, role } = req.body;
+    if (typeof email !== 'string' || typeof password !== 'string' || typeof role !== 'string') {
+      return res.status(400).json({ message: 'Invalid credentials' });
+    }
 
     const user = await User.findOne({ email, role });
     if (!user) return res.status(400).json({ message: 'Invalid credentials' });
@@ -95,6 +98,9 @@ router.post('/login', async (req, res) => {
 router.post('/admin/login', async (req, res) => {
   try {
     const { email, password } = req.body;
+    if (typeof email !== 'string' || typeof password !== 'string') {
+      return res.status(400).json({ message: 'Invalid admin credentials' });
+    }
     const user = await User.findOne({ email, role: 'admin' });
     if (!user) return res.status(400).json({ message: 'Invalid admin credentials' });
 

@@ -45,14 +45,6 @@ function LoginForm({ role }) {
 
         {error && <div className="alert alert-danger py-2"><i className="bi bi-exclamation-circle me-2"></i>{error}</div>}
 
-        {isAdmin && (
-          <div className="alert alert-info py-2 small mb-3">
-            <i className="bi bi-info-circle me-2"></i>
-            First time? Seed admin at: <code>POST /api/admin/seed</code><br />
-            Default: admin@sipna.edu / admin@123
-          </div>
-        )}
-
         <form onSubmit={onSubmit}>
           <div className="mb-3">
             <label className="form-label fw-semibold small">Email Address</label>

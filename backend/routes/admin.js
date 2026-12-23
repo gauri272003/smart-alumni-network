@@ -1,6 +1,5 @@
 const express = require('express');
 const router = express.Router();
-const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 const Post = require('../models/Post');
 const Event = require('../models/Event');
@@ -62,7 +61,9 @@ router.put('/alumni/:id/approve', authMiddleware, adminMiddleware, async (req, r
 // Reject/Delete alumni
 router.delete('/alumni/:id', authMiddleware, adminMiddleware, async (req, res) => {
   try {
-    await User.findByIdAndDelete(req.params.id);
+    const user = await User.findOneAndDelete({ _id: req.params.id, role: 'alumni' });
+    if (!user) return res.status(404).json({ message: 'Alumni not found' });
+    await Post.deleteMany({ author: user._id });
     res.json({ message: 'Alumni deleted' });
   } catch (err) {
     res.status(500).json({ message: 'Server error' });
@@ -102,7 +103,9 @@ router.put('/students/:id/approve', authMiddleware, adminMiddleware, async (req,
 // Delete student
 router.delete('/students/:id', authMiddleware, adminMiddleware, async (req, res) => {
   try {
-    await User.findByIdAndDelete(req.params.id);
+    const user = await User.findOneAndDelete({ _id: req.params.id, role: 'student' });
+    if (!user) return res.status(404).json({ message: 'Student not found' });
+    await Post.deleteMany({ author: user._id });
     res.json({ message: 'Student deleted' });
   } catch (err) {
     res.status(500).json({ message: 'Server error' });
@@ -118,32 +121,6 @@ router.get('/user/:id', authMiddleware, adminMiddleware, async (req, res) => {
     res.json({ user, posts });
   } catch (err) {
     res.status(500).json({ message: 'Server error' });
-  }
-});
-
-// Seed admin (run once)
-router.post('/seed', async (req, res) => {
-  try {
-    const existing = await User.findOne({ role: 'admin' });
-    if (existing) return res.status(400).json({ message: 'Admin already exists' });
-
-    const hashedPassword = await bcrypt.hash('admin@123', 10);
-    const admin = new User({
-      fullName: 'Admin',
-      contactNumber: '0000000000',
-      batchFrom: 2000,
-      batchTo: 2004,
-      branch: 'Administration',
-      email: 'admin@sipna.edu',
-      password: hashedPassword,
-      role: 'admin',
-      isApproved: true,
-      college: 'Sipna College of Engineering and Technology, Amravati'
-    });
-    await admin.save();
-    res.json({ message: 'Admin created: admin@sipna.edu / admin@123' });
-  } catch (err) {
-    res.status(500).json({ message: 'Server error', error: err.message });
   }
 });
 

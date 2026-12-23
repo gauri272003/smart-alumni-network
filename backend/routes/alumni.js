@@ -53,15 +53,12 @@ router.get('/search', authMiddleware, approvedMiddleware, async (req, res) => {
     let searchQuery = { role: { $in: ['alumni', 'student'] }, isApproved: true };
 
     if (query) {
-      searchQuery.$or = [
-        { fullName: { $regex: query, $options: 'i' } }
-      ];
+      const safe = String(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      searchQuery.fullName = { $regex: safe, $options: 'i' };
     }
     if (batch) {
-      searchQuery.$or = [
-        { batchFrom: parseInt(batch) },
-        { batchTo: parseInt(batch) }
-      ];
+      const year = parseInt(batch);
+      searchQuery.$or = [{ batchFrom: year }, { batchTo: year }];
     }
 
     const users = await User.find(searchQuery).select('-password').limit(50);
